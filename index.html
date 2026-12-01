@@ -143,9 +143,28 @@ h1.hero-name .name-line.name-accent {
   -webkit-text-fill-color: #d6c4aa !important;
 }
 
+
+/* Full-page Pixabay particle-star video background */
+html{background:#101010;min-height:100%}
+body{background:transparent!important;min-height:100vh}
+/* Video sits above the page canvas but below every page section. */
+#site-bg-video.site-bg-video{position:fixed;inset:0;width:100%;height:100%;object-fit:cover;z-index:0;pointer-events:none;opacity:.48;filter:brightness(.62) contrast(1.08);transform:translateZ(0);background:#101010}
+header,main,footer{position:relative;z-index:1}
+/* Keep the existing content readable while allowing the video to show through the page */
+header{background:rgba(16,16,16,.78)!important;backdrop-filter:blur(14px)}
+.hero{background:linear-gradient(110deg,rgba(16,16,16,.42),rgba(16,16,16,.18))!important}
+section{background:transparent}
+.panel,.timeline article,.service,.skill,.process,.portfolio-video,.quote,.contact,.video-card,.art{background-color:rgba(23,23,23,.76)!important;backdrop-filter:blur(5px)}
+.hero-card{background:linear-gradient(145deg,rgba(38,36,33,.84),rgba(20,20,20,.86))!important;backdrop-filter:blur(7px)}
+.contact{background:radial-gradient(ellipse at 100% 0,rgba(199,181,154,.08),transparent 45%),rgba(23,23,22,.82)!important}
+@media(prefers-reduced-motion:reduce){#site-bg-video{display:none}}
+
 </style>
 </head>
 <body>
+<video id="site-bg-video" class="site-bg-video" autoplay muted loop playsinline preload="auto" aria-hidden="true" data-playback-rate="0.7">
+  <source src="https://cdn.pixabay.com/video/2015/08/11/323-135992580_large.mp4" type="video/mp4">
+</video>
 <header><nav class="wrap">
 <a class="brand" href="#home">RAMAN <span>GUPTA.</span></a>
 <button class="menu" id="menuBtn" aria-label="Toggle navigation" aria-expanded="false">☰</button>
@@ -253,6 +272,17 @@ h1.hero-name .name-line.name-accent {
 </main>
 <footer><div class="wrap footer-row"><a class="brand" href="#home">RAMAN <span>GUPTA.</span></a><span>© <span id="year">2026</span> Raman Gupta · Personal Portfolio</span><div class="footer-links"><a href="#about">About</a><a href="#work">Work</a><a href="#contact">Contact</a></div></div></footer>
 <script>
+const bgVideo=document.getElementById('site-bg-video');
+if(bgVideo){
+  const setBgSpeed=()=>{try{bgVideo.playbackRate=0.7;bgVideo.defaultPlaybackRate=0.7;}catch(e){}};
+  setBgSpeed();
+  bgVideo.addEventListener('loadedmetadata',setBgSpeed);
+  bgVideo.addEventListener('canplay',()=>{setBgSpeed();const p=bgVideo.play();if(p&&p.catch)p.catch(()=>{});});
+  bgVideo.addEventListener('ratechange',setBgSpeed);
+  bgVideo.addEventListener('error',()=>{console.warn('Pixabay background video could not be loaded. Check the MP4 source URL or download the video into the site repository.');});
+  const startBg=()=>{setBgSpeed();const p=bgVideo.play();if(p&&p.catch)p.catch(()=>{});};
+  startBg();
+}
 const btn=document.getElementById('menuBtn'),links=document.getElementById('navlinks');
 btn.addEventListener('click',()=>{const open=links.classList.toggle('open');btn.setAttribute('aria-expanded',String(open));btn.textContent=open?'✕':'☰'});
 links.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>{links.classList.remove('open');btn.setAttribute('aria-expanded','false');btn.textContent='☰'}));
